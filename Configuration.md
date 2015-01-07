@@ -1,0 +1,3 @@
+###Registering a plugin
+
+###Autoloading
