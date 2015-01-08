@@ -40,3 +40,59 @@ So, the following three expressions are equivalent:
 ```
 
 Again, some fields have different `__toString()` representations, so please ensure you refer to the [API docs](http://3ev.github.io/wordpress-core/namespace-Tev.Field.Model.html).
+
+#### The `NullField` object
+
+If field data for an entity could not be loaded from the database, a `Tev\Field\Model\NullField` instance will be returned. Calling `getValue()` on this field will return null. This can be useful for checking the existence of a field before working with its data. For example:
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <?php if ($p->field('mycustombasicfield')->val() !== null): ?>
+        <p>
+            <?php echo $p->field('mycustombasicfield')->getValue(); ?>
+        </p>
+    <?php endif; ?>
+
+<?php endwhile; ?>
+```
+
+###Repeaters and Flexible Content
+
+Wordpress Core provides an intuitive and fluid API for working with [Repeater](http://www.advancedcustomfields.com/resources/repeater/) and [Flexible Content](http://www.advancedcustomfields.com/resources/flexible-content/) fields. You can simply iterate over the field data using any looping construct.
+
+For example, let's say our post has a Repeater field (`myrepeater`) which contains a title, content and a Flexible Content field (`myflexcontent`) that has two layouts; `layoutone` and `layouttwo`. Our template might look like this:
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <?php // Iterate over the repeater field rows ?>
+
+    <?php foreach ($p->field('myrepeater') as $repeaterFields): // $repeaterFields is an instance of Tev\Field\Util\FieldGroup ?>
+        
+        <h2><?php echo $repeaterFields->field('title'); ?></h2>
+        
+        <p><?php echo $repeaterFields->field('content'); ?></p>
+        
+        <?php // Iterate over the flexible content field rows ?>
+
+        <?php foreach ($repeaterFields->field('myflexcontent') as $flexContent): // $flexContent is an instance of Tev\Field\Util\LayoutFieldGroup ?>
+
+            <?php switch ($flexContent->layout()): ?>
+                <?php case 'layoutone': ?>
+                    <?php echo $flexContent->field('layoutonetitle'); ?>
+                    <?php break; ?>
+
+                <?php case 'layouttwo': ?>
+                    <?php echo $flexContent->field('layouttwotitle'); ?>
+                    <?php break; ?>
+            <?php endswitch; ?>
+
+        <?php endforeach; ?>
+
+    <?php endforeach; ?>
+
+<?php endwhile; ?>
+```
+
+As you can see, this quite a complex data structure but the Wordpress Core API makes it easy to work with in your templates.
