@@ -32,10 +32,7 @@ If you're using this library then you'll already be using Composer, which makes 
 {
     "autoload": {
         "psr-4": {
-
-            "MyPluginVendor\\": [
-                "path/to/plugins/my-plugin/src/MyPluginVendor"
-            ]
+            "MyPluginVendor\\": "path/to/plugins/my-plugin/src/MyPluginVendor"
         }
     }
 }
