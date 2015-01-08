@@ -2,7 +2,7 @@ Custom post type registration is something that you'll probably do a lot when cr
 
 ###The config file
 
-Your plugin's custom post types should all registered in the `config/post_types.php` PHP file inside your plugin's root folder. This file should return a simple PHP hash, with each key corresponding to a post type key and each value being an arguments hash that's exactly the same as the one passed to [`register_post_type()`](http://codex.wordpress.org/Function_Reference/register_post_type).
+Your plugin's custom post types should all be registered in the `config/post_types.php` PHP file inside your plugin's root folder. This file should return a simple PHP hash, with each key corresponding to a post type key and each value being an arguments hash that's exactly the same as the one passed to [`register_post_type()`](http://codex.wordpress.org/Function_Reference/register_post_type).
 
 An example `config/post_types.php` might look like:
 
