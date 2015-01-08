@@ -184,3 +184,60 @@ Note that the echo'ing the file field directly returns the URL.
 
 <?php endwhile; ?>
 ```
+
+####Google Map fields
+
+#####Fetching the lat and lng as a comma separated string
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mymapfield'); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Fetching the lat and lng separately
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mymapfield')->lat(); ?></p>
+    <p><?php echo $p->field('mymapfield')->lng(); ?></p>
+
+<?php endwhile; ?>
+```
+
+####Image fields
+
+#####Fetching the full image
+
+Note that the echo'ing the image field directly returns the URL to the full sized image.
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <img src="<?php echo $p->field('myimagefield'); ?>" />
+
+<?php endwhile; ?>
+```
+
+#####Fetching the thumbnail image
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <img src="<?php echo $p->field('myimagefield')->thumbnailUrl(); ?>" />
+
+<?php endwhile; ?>
+```
+
+#####Fetching any sized image
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <img src="<?php echo $p->field('myimagefield')->sizeUrl('medium'); ?>" />
+
+<?php endwhile; ?>
+```
