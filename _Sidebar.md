@@ -2,7 +2,7 @@
 * [[Model Layer]]
     * [[Advanced Custom Fields (ACF)]]
 * [[Templating]]
-    * [[The Loop]]
+    * [[The Loop Examples]]
     * [[Helpful utilities]]
 * [[Plugins]]
     * [[Configuration]]
