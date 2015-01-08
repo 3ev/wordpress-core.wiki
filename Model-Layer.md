@@ -18,7 +18,7 @@ A typical example:
 
 Here, `$p` is an instance of `Tev\Post\Model\Post`. You can see how `tev_post_factory()` replaces the `the_post()` function.
 
-The `tev_post_factory()` function is actually a simple wrapper around the [`Tev\Post\Factory::create()`](http://3ev.github.io/wordpress-core/class-Tev.Post.Factory.html#_create) method. If you want to instantiate Post models in your own classes, you should [inject]() and instance of the `Tev\Post\Factory` class and call the `create()` method directly.
+The `tev_post_factory()` function is actually a simple wrapper around the [`Tev\Post\Factory::create()`](http://3ev.github.io/wordpress-core/class-Tev.Post.Factory.html#_create) method. If you want to instantiate Post models in your own classes, you should [[inject|The DI Container]] and instance of the `Tev\Post\Factory` class and call the `create()` method directly.
 
 For example:
 
