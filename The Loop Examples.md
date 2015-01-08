@@ -241,3 +241,39 @@ Note that the echo'ing the image field directly returns the URL to the full size
 
 <?php endwhile; ?>
 ```
+
+####Post fields
+
+#####Fetch the post title
+
+This will return a single post title or comma-separated list of titles, depending if the field is singular or multiple.
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <h2><?php echo $p->field('mypostfield'); ?></h2>
+
+<?php endwhile; ?>
+```
+
+#####Fetch data for a single post
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mypostfield')->val()->getAuthor()->getFirstName(); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Fetch data for multiple posts
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <?php foreach ($p->field('mypostfield')->val() as $subPost): ?>
+        <p><?php echo $subPost->getAuthor()->getFirstName(); ?></p>
+    <?php endforeach; ?>
+
+<?php endwhile; ?>
+```
