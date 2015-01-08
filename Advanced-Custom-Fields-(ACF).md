@@ -43,7 +43,7 @@ Again, some fields have different `__toString()` representations, so please ensu
 
 #### The `NullField` object
 
-If field data for an entity could not be loaded from the database, a `Tev\Field\Model\NullField` instance will be returned. Calling `getValue()` on this field will return null. This can be useful for checking the existence of a field before working with its data. For example:
+If field data for an entity could not be loaded from the database, a [`Tev\Field\Model\NullField`](http://3ev.github.io/wordpress-core/class-Tev.Field.Model.NullField.html) instance will be returned. Calling `getValue()` on this field will return null. This can be useful for checking the existence of a field before working with its data. For example:
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
