@@ -81,6 +81,7 @@ class MyShortcodeProvider extends AbstractProvider
     public function shortcode($attrs, $content)
     {
         // The DI container is accessible at $this->app
+
         return $this->renderer->render('my-shortcode.phtml', array(
             'colour'  => isset($attrs['colour']) ? $attrs['colour'] : 'red',
             'content' => $content
@@ -88,4 +89,6 @@ class MyShortcodeProvider extends AbstractProvider
     }
 }
 ```
+
+Note that the renderer is not passed to the `shortcode()` method, and rather is provided at `$this->renderer`. You also have access to [[the DI container|The DI Container]] at `$this->app` if you need to instantiate any other classes for your shortcode.
 
