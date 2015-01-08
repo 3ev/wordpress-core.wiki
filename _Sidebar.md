@@ -2,6 +2,7 @@
 * [[Getting Started]]
 * [[Model Layer]]
     * [[Advanced Custom Fields (ACF)]]
+    * [[Repositories]]
 * [[Templating]]
     * [[The Loop Examples]]
     * [[Helpful utilities]]
