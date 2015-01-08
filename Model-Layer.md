@@ -94,13 +94,13 @@ The Term model provides methods for fetching individual Term data.
 
 If you'd like to change the model class that's returned for any of the built in post types (if you'd like to extend a model class, for example) you can do so easily using [`Tev\Post\Factory::register()`](http://3ev.github.io/wordpress-core/class-Tev.Post.Factory.html#_register) method. This method has a handy alias function called [`tev_post_factory_register()`](http://3ev.github.io/wordpress-core/function-tev_post_factory_register.html).
 
-You would typically register you custom class in a plugin's registration file. For example:
+You would typically register your custom class in a plugin's registration file. For example:
 
-your custom post class:
+`my-plugin/src/MyPluginVendor/Model/MyCustomPost.php`:
 
 ```php
 <?php
-namespace My\Plugin\Model;
+namespace MyPluginVendor\Model;
 
 use Tev\Post\Model\Post;
 
@@ -117,7 +117,7 @@ class MyCustomPost extends Post
 }
 ```
 
-and in `my-plugin.php`:
+`my-plugin/my-plugin.php`:
 
 ```php
 <?php
