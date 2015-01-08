@@ -1,5 +1,19 @@
 Listed below are some examples of typical things you my want to in The Loop using the [[Model Layer]].
 
+* [Common post data examples](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#common-post-data-examples)
+* [Custom fields examples](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#custom-fields-examples)
+    * [Basic fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#basic-fields)
+    * [Date fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#date-fields)
+    * [File fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#file-fields)
+    * [Flexible content fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#flexible-content-fields)
+    * [Google Map fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#google-map-fields)
+    * [Image fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#image-fields)
+    * [Post fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#post-fields)
+    * [Repeater fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#repeater-fields)
+    * [Select and checkbox fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#select-and-checkbox-fields)
+    * [Taxonomy fields](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#taxonomy-fields)
+
+
 ###Common post data examples
 
 #####Fetching basic post information
