@@ -1,6 +1,8 @@
 Listed below are some examples of typical things you my want to in The Loop using the [[Model Layer]].
 
-###Fetching basic post information
+###Common post data examples
+
+**Fetching basic post information**
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -12,7 +14,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endwhile; ?>
 ```
 
-###Creating a post list
+**Creating a post list**
 
 ```phtml
 <?php if (have_posts()): ?>
@@ -32,7 +34,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endif; ?>
 ```
 
-###Fetching post author and categories
+**Fetching post author and categories**
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -57,7 +59,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endwhile; ?>
 ```
 
-###Rendering a post's Featured Image
+**Rendering a post's Featured Image**
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -69,7 +71,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endwhile; ?>
 ```
 
-###Rendering a post's Featured Image with more information
+**Rendering a post's Featured Image with more information**
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
