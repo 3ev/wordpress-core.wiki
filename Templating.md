@@ -1,1 +1,3 @@
-todo
+Templating using Wordpress Core should remain familiar to Wordpress developers. You create your theme template files as usual - Wordpress Core simply provides some nice utilities for making generating template content simpler.
+
+Checkout [[The Loop examples|The Loop Examples]] for some examples of making use of the [[Model Layer]] in your templates, and take a look at the [[utility functions|Helpful utilities]] that Wordpress Core provides for use in your templates.
