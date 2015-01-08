@@ -49,3 +49,54 @@ return array(
 ```
 
 Any custom post types listed in this file will automatically be registered with Wordpress without you having to do anything else.
+
+###Registering your own model class
+
+By default, when [instantiating a custom post type using a factory](https://github.com/3ev/wordpress-core/wiki/Model-Layer#instantiation), you will be a given an instance of `Tev\Post\Model\Post`. This might be fine, but you may want to add your own methods to your custom post type model.
+
+Handily, you can create your own model class and register it with the post factory using the `tev_post_factory_register()` method.
+
+For example, to create and register a model class for your `mycustomposttype` post type:
+
+`src/MyPluginVendor/Model/MyCustomPostType.php`:
+
+```php
+<?php
+namespace MyPluginVendor\Model;
+
+use Tev\Post\Model\Post;
+
+class MyCustomPostType extends Post
+{
+    /**
+     * Naively return the first 10 characters of the post title
+     * with a trailing ellipsis.
+     */
+    public function myCustomMethod()
+    {
+        return substr($this->getTitle(), 0, 5) . '...';
+    }
+}
+```
+
+`my-plugin/my-plugin.php`:
+
+```php
+<?php
+/*
+Plugin Name: My Plugin
+Plugin URI: http://www.example.com/
+Description: Just an example.
+Author: Me
+Author URI: http://www.example.com/
+Version: 1.0.0
+*/
+
+// The function accepts the post type key as the first parameter,
+// and the fully qualified class name as the second
+
+tev_post_factory_register('mycustomposttype', 'MyPluginVendor\Model\MyCustomPostType');
+
+
+tev_app()->fetch('plugin_loader')->load(__DIR__);
+```
