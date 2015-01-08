@@ -29,7 +29,7 @@ Wordpress Core provides this functionality through `tev_app()->fetch('template_e
 For example:
 
 ```phtml
-<?php $crumbs = tev_app()->fetch('template_extras')->breadcrumbs(); ?>
+<?php $crumbs = tev_fetch('template_extras')->breadcrumbs(); ?>
 
 <ul>
 
@@ -63,7 +63,7 @@ Each callback function is applied in the order it was registered, and the first 
 For example:
 
 ```phtml
-<?php $crumbs = tev_app()->fetch('template_extras')->breadcrumbs(function() {
+<?php $crumbs = tev_fetch('template_extras')->breadcrumbs(function() {
     $page = tev_post_factory();
 
     if ($page->getId() === 123) {
@@ -76,3 +76,5 @@ For example:
 ```
 
 ###Archive page headings
+
+Wordpress Core provides a simple utility method for auto generating titles on post archive pages, through `tev_fetch('template_extras')->archiveTitle()`. The method accepts some optional config, so check the [API docs](http://3ev.github.io/wordpress-core/class-Tev.Util.TemplateExtras.html#_archiveTitle) for how it works.
