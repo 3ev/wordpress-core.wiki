@@ -89,3 +89,54 @@ The Term model provides methods for fetching individual Term data.
 * API Docs: http://3ev.github.io/wordpress-core/class-Tev.Term.Model.Term.html
 
 ###Overriding the built-in model classes
+
+`tev_post_factory()` will automatically decide which model class to return based on the Post Type (`post`, `page`, `attachment` etc).
+
+If you'd like to change the model class that's returned for any of the built in post types (if you'd like to extend a model class, for example) you can do so easily using [`Tev\Post\Factory::register()`](http://3ev.github.io/wordpress-core/class-Tev.Post.Factory.html#_register) method. This method has a handy alias function called [`tev_post_factory_register()`](http://3ev.github.io/wordpress-core/function-tev_post_factory_register.html).
+
+You would typically register you custom class in a plugin's registration file. For example:
+
+your custom post class:
+
+```php
+<?php
+namespace My\Plugin\Model;
+
+use Tev\Post\Model\Post;
+
+class MyCustomPost extends Post
+{
+    /**
+     * Naively return the first 10 characters of the post title
+     * with a trailing ellipsis.
+     */
+    public function myCustomMethod()
+    {
+        return substr($this->getTitle(), 0, 5) . '...';
+    }
+}
+```
+
+and in `my-plugin.php`:
+
+```php
+<?php
+/*
+Plugin Name: My Plugin
+Plugin URI: http://www.example.com/
+Description: Just an example.
+Author: Me
+Author URI: http://www.example.com/
+Version: 1.0.0
+*/
+
+// The function accepts the post type key as the first parameter,
+// and the fully qualified class name as the second
+
+tev_post_factory_register('post', 'My\Plugin\Model\MyCustomPost');
+
+
+tev_app()->fetch('plugin_loader')->load(__DIR__);
+```
+
+For more information on registering plugins, see [[the plugins section|Plugins]].
