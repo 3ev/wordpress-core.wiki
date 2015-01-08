@@ -40,10 +40,15 @@ class MyClass
     public function myGetPost()
     {
         // Calling create() with no args will get the current post from The Loop
+
         return $this->postFactory->create();
     }
 }
 ```
+
+####Instantiating other models using factories
+
+Although you won't be using them most of the time, there are factories for all of the other model classes. You'll find them under the `Tev\EntityType\Factory` namespaces, where `EntityType` is something like [`Author`](http://3ev.github.io/wordpress-core/class-Tev.Author.Factory.html).
 
 ###Built in models
 
