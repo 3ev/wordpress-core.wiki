@@ -2,7 +2,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 
 ###Common post data examples
 
-**Fetching basic post information**
+#####Fetching basic post information
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -14,7 +14,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endwhile; ?>
 ```
 
-**Creating a post list**
+#####Creating a post list
 
 ```phtml
 <?php if (have_posts()): ?>
@@ -34,7 +34,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endif; ?>
 ```
 
-**Fetching post author and categories**
+#####Fetching post author and categories
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -59,7 +59,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endwhile; ?>
 ```
 
-**Rendering a post's Featured Image**
+#####Rendering a post's Featured Image
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -71,7 +71,7 @@ Listed below are some examples of typical things you my want to in The Loop usin
 <?php endwhile; ?>
 ```
 
-**Rendering a post's Featured Image with more information**
+#####Rendering a post's Featured Image with more information
 
 ```phtml
 <?php while (have_posts()): $p = tev_post_factory(); ?>
@@ -87,6 +87,100 @@ Listed below are some examples of typical things you my want to in The Loop usin
         </figcaption>
     </figure>
 
+
+<?php endwhile; ?>
+```
+
+###Custom fields examples
+
+####Basic fields
+
+#####Fetching basic custom field data
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mybasicfield'); ?></p>
+
+<?php endwhile; ?>
+```
+
+####Date fields
+
+#####Echo a date field with the default format
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mydatefield'); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Formatting a date field
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mydatefield')->format('Y-m-d'); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Using a Carbon instance from a date field
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mydatefield')->date()->addDays(7)->format('Y-m-d'); ?></p>
+
+<?php endwhile; ?>
+```
+
+####File fields
+
+#####Fetching the URL of a file field
+
+Note that the echo'ing the file field directly returns the URL.
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <a href="<?php echo $p->field('myfilefield'); ?>"><?php echo $p->field('myfilefield'); ?></a>
+
+<?php endwhile; ?>
+```
+
+#####Fetching the title and URL of a file field
+
+```php
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <a href="<?php echo $p->field('myfilefield')->url(); ?>"><?php echo $p->field('myfilefield')->title(); ?></a>
+
+<?php endwhile; ?>
+```
+
+####Flexible content fields
+
+#####Iterating over a flexible content field and its layouts
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <?php foreach ($p->field('myflexcontent') as $flexContent): // $flexContent is an instance of Tev\Field\Util\LayoutFieldGroup ?>
+
+        <?php switch ($flexContent->layout()): ?>
+            <?php case 'layoutone': ?>
+                <?php echo $flexContent->field('layoutonetitle'); ?>
+                <?php break; ?>
+
+            <?php case 'layouttwo': ?>
+                <?php echo $flexContent->field('layouttwotitle'); ?>
+                <?php break; ?>
+        <?php endswitch; ?>
+
+    <?php endforeach; ?>
 
 <?php endwhile; ?>
 ```
