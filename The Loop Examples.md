@@ -277,3 +277,69 @@ This will return a single post title or comma-separated list of titles, dependin
 
 <?php endwhile; ?>
 ```
+
+####Repeater fields
+
+#####Iterate over a repeater field
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <?php foreach ($p->field('myrepeater') as $repeaterFields): // $repeaterFields is an instance of Tev\Field\Util\FieldGroup ?>
+        
+        <h2><?php echo $repeaterFields->field('title'); ?></h2>
+        
+        <p><?php echo $repeaterFields->field('content'); ?></p>
+
+    <?php endforeach; ?>
+
+<?php endwhile; ?>
+```
+
+####Select and checkbox fields
+
+#####Fetch the selected option for a single select or checkbox
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('myselectfield'); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Fetch the selected options for a multi select or checkbox
+
+This will be a comma separated list of values.
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('myselectfield'); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Fetch the selected options for a multi select or checkbox as an array
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('myselectfield')->val(); ?></p>
+
+<?php endwhile; ?>
+```
+
+#####Fetch all available options for a select or checkbox
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <ul>
+        <?php foreach ($p->field('myselectfield')->options() as $val => $name): ?>
+            <li><?php echo $val; ?>: <?php echo $name; ?></li>
+        <?php endforeach; ?>
+    </ul>
+
+<?php endwhile; ?>
+```
