@@ -11,4 +11,5 @@
     * [[Registering Custom Post Types]]
     * [[Registering Shortcodes]]
     * [[Registering Action Hooks]]
+    * [[ACF config]]
 * [[The DI Container]]
