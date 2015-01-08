@@ -343,3 +343,46 @@ This will be a comma separated list of values.
 
 <?php endwhile; ?>
 ```
+
+####Taxonomy fields
+
+#####Fetch the selected term (or terms)
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+    <?php $term = $p->field('mytaxfield'); ?>
+    
+    <?php if (is_array($term)): ?>
+        <ul>
+            <?php foreach ($term as $t): ?>
+                <li><?php echo $t->getName(); ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <p><?php echo $term->getName(); ?></p>
+    <?php endif; ?>
+
+<?php endwhile; ??
+```
+
+#####Fetch the selected term name(s)
+
+This will be a comma separated list of term names if this is a multi field.
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mytaxfield'); ?></p>
+
+<?php endwhile; ??
+```
+
+#####Fetch the taxonomy
+
+```phtml
+<?php while (have_posts()): $p = tev_post_factory(); ?>
+
+    <p><?php echo $p->field('mytaxfield')->taxonomy()->getName(); ?></p>
+
+<?php endwhile; ??
+```
