@@ -92,4 +92,4 @@ The Term model provides methods for fetching individual Term data.
 
 `tev_post_factory()` will automatically decide which model class to return based on the Post Type (`post`, `page`, `attachment` etc).
 
-If you'd like, you can modify the model class that's return by [registering a new post type model](https://github.com/3ev/wordpress-core/wiki/Registering-Custom-Post-Types#registering-your-own-model-class) using one of the built in model keys. However, this is not recommended as it may cause your code to conflict with that of other plugins.
+If you'd like, you can modify the model class that's returned by [registering a new post type model](https://github.com/3ev/wordpress-core/wiki/Registering-Custom-Post-Types#registering-your-own-model-class) using one of the built in model keys. However, this is not recommended as it may cause your code to conflict with that of other plugins.
