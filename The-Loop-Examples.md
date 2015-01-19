@@ -1,4 +1,4 @@
-Listed below are some examples of typical things you my want to in The Loop using the [[Model Layer]].
+Listed below are some examples of typical things you my want to do in The Loop using the [[Model Layer]].
 
 * [Common post data examples](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#common-post-data-examples)
 * [Custom fields examples](https://github.com/3ev/wordpress-core/wiki/The-Loop-Examples#custom-fields-examples)
