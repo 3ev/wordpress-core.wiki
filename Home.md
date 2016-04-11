@@ -1,4 +1,4 @@
-Wordpress Core is a utility belt for improving the way you build Wordpress plugins and themes.
+Wordpress Core is a utility belt for modernizing the way you build Wordpress plugins and themes.
 
 In a nutshell, it provides:
 
@@ -10,4 +10,4 @@ In a nutshell, it provides:
 
 ###Why use this library?
 
-Wordpress Core doesn't try to change the way Wordpress works like some other Wordpress utility libraries. Rather, it sticks to the 'Wordpress way' of doing things whilst providing some modern APIs to make developer's lives easier and code more maintainable. It also aims to provide a set of conventions that will make working with other people's code more straightforward.
+Wordpress Core doesn't try to change the way Wordpress works like some other Wordpress utility libraries. Rather, it sticks to the 'Wordpress way' of doing things whilst providing integrating ideas from modern PHP frameworks like Symfony and Laravel. It also aims to provide a set of conventions that will simplify working with code from other developers and teams.
